@@ -1,8 +1,19 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/inventory-alerts` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.2-alpha - 2026-12-08
+
+### Changed
+
+- `Subscription::newId()` gives a UUID v7 from `symfony/uid`, now required, in lowercase RFC 9562 form (36
+  characters, ordered by subscription time) instead of 32 random hexadecimal characters; a `SubscriptionStore` keeps
+  36 characters. A subscription made before keeps its 32 characters, still accepted, and so are the unsubscription
+  links already sent; `Subscription::ID` gives the pattern of both.
 
 ## 0.1.1-alpha - 2026-11-25
 
