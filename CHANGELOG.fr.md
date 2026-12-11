@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=809b0b8c4e6c22083785378796578a92ed2823f8328db78b757a47675d86e1f6 -->
+<!-- phil-dev source-sha256=7ed4c1c44a7d07d91746b39ed3628918ef4b6b358b46ac000a3f647e42e1aace -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,25 @@ Tous les changements notables de `phil/inventory-alerts` sont consignés dans ce
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-11
 
-La prochaine version est la 0.1.2-alpha.
+### Ajouté
+
+- Des alertes seulement au sujet d'une UGS en vente : avec le nouveau port `Contract\SellableSkus` comme quatrième
+  argument, `SubscriberAlerts` ne prévient personne d'une UGS que le catalogue n'offre pas — cachée, retirée ou qu'on ne
+  peut pas commander —, et ses abonnements restent actifs jusqu'à ce que l'application rappelle une fois l'UGS offerte.
+  Sans lui, toute UGS est tenue pour en vente, comme avant.
+- La locale d'un abonnement, la langue dans laquelle son alerte est écrite : `Subscription::$locale`, une étiquette de
+  langue d'au plus 35 caractères comme `fr` ou `fr-CA`, remise à `Subscriptions::subscribeBackInStock()` et à
+  `subscribePriceDrop()`. S'abonner de nouveau prend la locale de la nouvelle demande quand elle en donne une, et garde
+  la place.
+
+### Modifié
+
+- Un `SubscriptionStore` garde la locale de chaque abonnement, une colonne nullable d'au plus 35 caractères ; un
+  abonnement pris avant n'en a pas, et son alerte est écrite dans la langue par défaut de la boutique.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Modifié
 
