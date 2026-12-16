@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7ed4c1c44a7d07d91746b39ed3628918ef4b6b358b46ac000a3f647e42e1aace -->
+<!-- phil-dev source-sha256=73ff4ff8c5610e4153b3a9f31a37b809d6cbe210ffeb32c34acf2637f1e95625 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/inventory-alerts` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-16
+
+### Sécurité
+
+- Exige `phil/email-address` 0.1.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.3-alpha - 2026-12-11
 
